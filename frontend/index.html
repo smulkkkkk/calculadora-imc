@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de IMC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo">&#9878;</div>
+      <h1>Calculadora de IMC</h1>
+      <p class="subtitle">Índice de Massa Corporal</p>
+    </header>
+
+    <main>
+      <form id="formImc" autocomplete="off">
+        <div class="input-group">
+          <label for="peso">Peso (kg)</label>
+          <input type="number" id="peso" placeholder="Ex: 70" min="1" max="500" step="0.1" required />
+        </div>
+
+        <div class="input-group">
+          <label for="altura">Altura (cm)</label>
+          <input type="number" id="altura" placeholder="Ex: 175" min="50" max="300" step="1" required />
+        </div>
+
+        <button type="submit" id="btnCalcular">
+          <span id="btnTexto">Calcular IMC</span>
+          <span id="btnLoader" class="hidden">Calculando...</span>
+        </button>
+      </form>
+
+      <div id="resultado" class="resultado hidden">
+        <div class="resultado-card" id="resultadoCard">
+          <div class="imc-valor" id="imcValor">--</div>
+          <div class="imc-label">Seu IMC</div>
+          <div class="imc-classificacao" id="imcClassificacao">--</div>
+          <div class="imc-barra-container">
+            <div class="imc-barra">
+              <div class="imc-ponteiro" id="imcPonteiro"></div>
+            </div>
+            <div class="imc-escala">
+              <span>15</span>
+              <span>18.5</span>
+              <span>25</span>
+              <span>30</span>
+              <span>35</span>
+              <span>40+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="erro" class="erro hidden"></div>
+
+      <section class="tabela-imc">
+        <h2>Tabela de Classificação</h2>
+        <div class="tabela-grid">
+          <div class="tabela-item underweight">
+            <span class="tabela-range">&lt; 18,5</span>
+            <span class="tabela-nome">Abaixo do peso</span>
+          </div>
+          <div class="tabela-item normal">
+            <span class="tabela-range">18,5 – 24,9</span>
+            <span class="tabela-nome">Peso normal</span>
+          </div>
+          <div class="tabela-item overweight">
+            <span class="tabela-range">25,0 – 29,9</span>
+            <span class="tabela-nome">Sobrepeso</span>
+          </div>
+          <div class="tabela-item obese1">
+            <span class="tabela-range">30,0 – 34,9</span>
+            <span class="tabela-nome">Obesidade Grau I</span>
+          </div>
+          <div class="tabela-item obese2">
+            <span class="tabela-range">35,0 – 39,9</span>
+            <span class="tabela-nome">Obesidade Grau II</span>
+          </div>
+          <div class="tabela-item obese3">
+            <span class="tabela-range">&ge; 40,0</span>
+            <span class="tabela-nome">Obesidade Grau III</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
